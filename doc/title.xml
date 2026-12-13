@@ -1,11 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<!DOCTYPE Book SYSTEM "gapdoc.dtd" [
-  <#Include SYSTEM "_entities.xml">
-] >
-
-<Book Name="Circle">
-
 <TitlePage>
   <Title>&Circle;</Title>
   <Subtitle>Adjoint groups of finite rings</Subtitle>
@@ -82,18 +74,3 @@ testing the package and useful suggestions.
 </Acknowledgements>
 
 </TitlePage>
-
-<TableOfContents/>
-
-<Body>
-<#Include SYSTEM "intro.xml">
-<#Include SYSTEM "objects.xml">
-<#Include SYSTEM "funct.xml">
-<#Include SYSTEM "example.xml">
-</Body>
-
-<Bibliography Databases="manual"/>
-
-<TheIndex/>
-
-</Book>
