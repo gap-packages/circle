@@ -104,7 +104,7 @@ true
          Type="Representation" />         
 <Description>
 To store the corresponding circle object, we need only to store the 
-underlying ring element. Since this is quite common situation, we 
+underlying ring element. Since this is quite a common situation, we 
 defined the representation <C>IsPositionalObjectOneSlotRep</C> for a 
 more general case. Then we defined <C>IsDefaultCircleObject</C> as a
 synonym of <C>IsPositionalObjectOneSlotRep</C> for objects in 
@@ -172,11 +172,11 @@ CircleObject( [ [ 0, 0 ], [ 0, 0 ] ] )
 <Description>	      
 For a circle object <A>x</A>, returns the multiplicative 
 inverse of <A>x</A> with respect to the circle multiplication; 
-if such one does not exist then <K>fail</K> is returned.<P/>
+if such an inverse does not exist then <K>fail</K> is returned.<P/>
 
 In our implementation we assume that the underlying ring is a 
 subring of the ring with one, thus, if the circle inverse for 
-an element <M>x</M> exists, than it can be computed as <M>-x(1+x)^{-1}</M>.
+an element <M>x</M> exists, then it can be computed as <M>-x(1+x)^{-1}</M>.
 
 <Example><![CDATA[
 gap> CircleObject( -2 )^-1;                        
@@ -251,7 +251,7 @@ false
 <Description>
 Let <A>x</A> be an element of the ring <A>R</A>. Then 
 <C>IsCircleUnit( R, x )</C> determines whether <A>x</A> is invertible
-in <A>R</A> with respect to the circle multilpication. This is 
+in <A>R</A> with respect to the circle multiplication. This is 
 equivalent to the condition that 1+<A>x</A> is a unit in <A>R</A> 
 with respect to the ordinary multiplication. 
 
@@ -304,7 +304,7 @@ respect to the circle multiplication.
 
 The implementation is rather straightforward and was added to provide a 
 link to the &GAP; functionality for semigroups. It assumes that the
-enumaration of all elements of the ring <A>R</A> is feasible.
+enumeration of all elements of the ring <A>R</A> is feasible.
 
 <Example><![CDATA[
 gap> R:=Ring( [ ZmodnZObj(2,8) ] );;
@@ -334,7 +334,7 @@ and we can randomly select an appropriate set of generators for
 the adjoint group. 
 <P/>
 
-The warning is displayed by <C>IsGeneratorsOfMagmaWithInverses</C>
+The warning is displayed by the <C>IsGeneratorsOfMagmaWithInverses</C>
 method defined in <File>gap4r4/lib/grp.gi</File> and may be ignored.
 <P/>
 
@@ -347,7 +347,7 @@ to be a generating set of minimal possible order.
 
 2. <C>AdjointGroup</C> is stored as an attribute of <A>R</A>, 
 so for the same copy of <A>R</A> calling it again you will get 
-the same result. But if you will create another copy of <A>R</A>
+the same result. But if you create another copy of <A>R</A>
 in the future, the output may differ because of the random 
 selection of generators. If you want to have the same generating
 set, next time you should construct a group immediately specifying
@@ -450,12 +450,12 @@ gap> StructureDescription(G);
 ]]></Example>
 
 However, the conversion of the Green's <M>H</M>-class to the group may take
-some time which may vary dependently on the particular ring in question, and
+some time which may vary depending on the particular ring in question, and
 will also display a lot of warnings about the default 
-<C>IsGeneratorsOfMagmaWithInverses</C> method, so we did not implemented 
-this as as standard method. In the following example the method based on
+<C>IsGeneratorsOfMagmaWithInverses</C> method, so we did not implement 
+this as a standard method. In the following example the method based on
 Green's <M>H</M>-class is much slower than an application of
-earlier described random approach (20s vs 10ms):
+the earlier described random approach (20s vs 10ms):
 
 <Example><![CDATA[
 gap> R := Ring( [ ZmodnZObj(2,256) ] );;
@@ -496,10 +496,10 @@ gap> IsomorphismGroups( G, Units( FG ) ) <> fail;
 true
 ]]></Example>
 
-Thus, dependently on the ring <C>R</C> in question, it might be possible 
+Thus, depending on the ring <C>R</C> in question, it might be possible 
 that you can compute much faster its unit group using <C>Units(R)</C> than
 its adjoint group using <C>AdjointGroup(R)</C>. This is why in an attempt
-of computation of the adjoint group of the ring with one a warning message
+to compute the adjoint group of the ring with one a warning message
 will be displayed:
 <P/>
 
