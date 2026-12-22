@@ -55,7 +55,7 @@ gap> Size(G);
 ]]></Example>
 
 Now we can find the generating set of minimal possible order for 
-the group <C>G</C>, and check that <C>G</C> it is 3-generated. 
+the group <C>G</C>, and check that <C>G</C> is 3-generated. 
 To do this, first we need to convert it to the isomorphic PcGroup:
 
 <Example><![CDATA[
@@ -71,7 +71,7 @@ One can also use <C>UnderlyingRingElement(PreImage(f,x))</C> to
 find the preimage of <C>x</C> in <C>G</C>.
 <P/>
 
-It appears that the adjoint group of the algebra from example 
+It appears that the adjoint group of the algebra from the example 
 will be 3-generated in characteristic 3 as well:
 
 <Example><![CDATA[
